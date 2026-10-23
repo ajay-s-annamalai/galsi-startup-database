@@ -1,0 +1,1 @@
+export default function Loading() { return <main aria-busy="true" aria-label="Loading workspace" className="mx-auto max-w-7xl p-12"><div className="h-10 w-64 animate-pulse rounded bg-slate-200"/><div className="mt-10 h-80 animate-pulse rounded-xl bg-slate-200"/></main>; }

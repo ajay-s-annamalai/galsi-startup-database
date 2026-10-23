@@ -1,0 +1,28 @@
+import { z } from "zod";
+import { VERTICALS, STAGES, OUTREACH_STATUSES } from "../taxonomy";
+import type { Vertical } from "../taxonomy";
+export const verticalSchema = z.enum(Object.keys(VERTICALS) as [Vertical, ...Vertical[]]);
+const nullableText = z.string().nullable();
+const httpUrl = z.url().refine(value => /^https?:\/\//i.test(value), "Use an HTTP(S) URL");
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(s => { const d = new Date(s); return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === s; }, "Invalid calendar date");
+export const startupSchema = z.object({
+ id: z.string(), name: z.string().trim().min(1), website: httpUrl.nullable(), domain: z.string().regex(/^[a-z0-9.-]+$/).nullable(), logoUrl: httpUrl.nullable(),
+ descriptionShort: z.string(), descriptionLong: z.string(), hqCity: nullableText, hqState: nullableText, hqCountry: nullableText,
+ lat: z.number().min(-90).max(90).nullable(), lng: z.number().min(-180).max(180).nullable(), vertical: verticalSchema.nullable(), subHorizontal: nullableText,
+ stage: z.enum(STAGES), lastFundingDate: date.nullable(), employeeCountMin: z.number().int().nonnegative().nullable(), employeeCountMax: z.number().int().nonnegative().nullable(),
+ isLifeSciences: z.boolean(), lifeSciencesConfidence: z.number().min(0).max(1), priorityScore: z.number().min(0).max(100), priorityTier: z.enum(["high","medium","low"]),
+ outreachStatus: z.enum(OUTREACH_STATUSES), notes: z.string(), lockedFields: z.array(z.string()), createdAt: z.string(), updatedAt: z.string(), lastScrapedAt: nullableText,
+});
+export const patchSchema = startupSchema.pick({ name:true, website:true, domain:true, logoUrl:true, descriptionShort:true, descriptionLong:true, hqCity:true, hqState:true, hqCountry:true, lat:true, lng:true, vertical:true, subHorizontal:true, stage:true, lastFundingDate:true, employeeCountMin:true, employeeCountMax:true, isLifeSciences:true, outreachStatus:true, notes:true }).partial().strict();
+export const contactSchema = z.object({ id:z.string(),name:z.string(),title:nullableText,email:nullableText,phone:nullableText,linkedinUrl:nullableText,sourceUrl:z.string(),isFounder:z.boolean() });
+export const matchSchema = z.object({ toolId:z.string(),toolName:z.string(),score:z.number().min(0).max(100),reason:z.string(),matchedAt:z.string() });
+export const sourceLinkSchema = z.object({ sourceId:z.string(),sourceName:z.string(),sourceProfileUrl:z.string(),cohortOrYear:nullableText,rawTags:z.array(z.string()),firstSeenAt:z.string(),lastSeenAt:z.string() });
+export const detailSchema = startupSchema.extend({ sources:z.array(sourceLinkSchema),contacts:z.array(contactSchema),matches:z.array(matchSchema) });
+export const toolSchema = z.object({ id:z.string(),name:z.string().trim().min(1),description:z.string(),audience:z.enum(["startup","venture_builder","pharma_medtech","tech_transfer"]),idealStages:z.array(z.enum(STAGES)),idealVerticals:z.array(verticalSchema),keywords:z.array(z.string()),active:z.boolean() });
+export const toolInputSchema = toolSchema.omit({id:true}).extend({id:z.string().optional()}).strict();
+const factorWeights = z.object({stageFit:z.number().nonnegative(),bestToolMatch:z.number().nonnegative(),verticalFit:z.number().nonnegative(),teamSizeFit:z.number().nonnegative(),fundingRecency:z.number().nonnegative(),reachability:z.number().nonnegative()}).strict();
+export const settingsSchema = z.object({ weights:factorWeights.refine(w => Object.values(w).reduce((a,b)=>a+b,0)>0), tierThresholds:z.object({high:z.number().min(0).max(100),medium:z.number().min(0).max(100)}).strict().refine(t=>t.medium<t.high),verticalMultipliers:z.record(verticalSchema,z.number().min(0).max(1)), matchBlendWeights:z.object({rule:z.number().min(0).max(1),llm:z.number().min(0).max(1)}).strict().refine(w=>Math.abs(w.rule+w.llm-1)<1e-6) }).strict();
+export const querySchema = z.object({ search:z.string().optional(),verticals:z.array(verticalSchema).optional(),subHorizontals:z.array(z.string()).optional(),stages:z.array(z.enum(STAGES)).optional(),sourceIds:z.array(z.string()).optional(),priorityTiers:z.array(z.enum(["high","medium","low"])).optional(),states:z.array(z.string()).optional(),countries:z.array(z.string()).optional(),outreachStatuses:z.array(z.enum(OUTREACH_STATUSES)).optional(),lifeSciencesOnly:z.boolean().optional(),sortBy:z.enum(["name","vertical","stage","hqCity","employeeCountMax","priorityScore","outreachStatus","updatedAt"]).optional(),sortDirection:z.enum(["asc","desc"]).optional(),page:z.number().finite().optional(),pageSize:z.number().finite().optional() }).strict();
+export const runSchema = z.object({id:z.string(),mode:z.enum(["all","sources","rematch"]),status:z.enum(["queued","running","succeeded","failed"]),triggeredAt:z.string(),finishedAt:nullableText,perSourceCounts:z.record(z.string(),z.number()),errors:z.array(z.object({sourceId:z.string(),message:z.string()})),externalUrl:nullableText});
+export const sourceSchema = z.object({id:z.string(),name:z.string(),university:z.string(),url:z.string(),kind:z.enum(["accelerator","incubator","tech_transfer","venture_fund"]),lastRunAt:nullableText,lastStatus:z.enum(["queued","running","succeeded","failed"]).nullable(),lastCount:z.number(),isManualSeed:z.boolean(),notes:z.string(),errors:z.array(z.string())});
+export function validateStartupRelations(s: z.infer<typeof startupSchema>) { if (s.employeeCountMin !== null && s.employeeCountMax !== null && s.employeeCountMin > s.employeeCountMax) throw new Error("Employee minimum exceeds maximum"); if (s.subHorizontal && (!s.vertical || !(VERTICALS[s.vertical] as readonly string[]).includes(s.subHorizontal))) throw new Error("Sub-horizontal does not belong to vertical"); }

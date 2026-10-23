@@ -1,0 +1,17 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(12);
+select is((select count(*)::integer from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('sources','startups','startup_sources','contacts','tools','startup_tool_matches','scoring_settings','pipeline_runs','raw_pages') and c.relrowsecurity),9,'RLS enabled on all nine application tables');
+select is((select count(*)::integer from pg_policies where schemaname='public'),0,'No public RLS policies');
+select is((select count(*)::integer from information_schema.role_table_grants where table_schema='public' and grantee in ('anon','authenticated','PUBLIC') and table_name in ('sources','startups','startup_sources','contacts','tools','startup_tool_matches','scoring_settings','pipeline_runs','raw_pages')),0,'No grants to anonymous or authenticated API roles');
+select ok(not has_function_privilege('anon','public.galsi_snapshot()','EXECUTE'),'Anonymous cannot call scoring snapshot');
+select ok(not has_function_privilege('authenticated','public.galsi_commit(bigint,text,jsonb,jsonb)','EXECUTE'),'Authenticated cannot mutate via RPC');
+select ok(has_function_privilege('service_role','public.galsi_commit(bigint,text,jsonb,jsonb)','EXECUTE'),'Service role can commit');
+select is((select count(*)::integer from public.sources),16,'Sixteen sources seeded');
+select is((select count(*)::integer from public.tools),12,'Twelve tools seeded');
+select is((select count(*)::integer from public.scoring_settings),1,'Exactly one settings row');
+select ok(exists(select 1 from pg_indexes where schemaname='public' and tablename='startups' and indexdef like '%USING gin (search_vector)%'),'Full-text GIN index exists');
+select throws_ok($$insert into public.startups(name,domain) values('Fictional duplicate','fictional-1.example.com')$$,'23505',null,'Domains are unique');
+select throws_ok($$insert into public.startups(name,stage) values('Fictional bad stage','invalid')$$,'22P02',null,'Stage enum enforced');
+select * from finish();
+rollback;

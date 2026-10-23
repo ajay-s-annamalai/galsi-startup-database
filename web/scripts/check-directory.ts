@@ -1,0 +1,13 @@
+import nextEnv from '@next/env';
+nextEnv.loadEnvConfig(process.cwd());
+const {createSession,SESSION_COOKIE}=await import('../lib/auth');
+const {getDataProvider}=await import('../lib/data');
+const cookie=`${SESSION_COOKIE}=${await createSession()}`;
+const {items}=await getDataProvider().listStartups({});
+const response=await fetch('http://localhost:3001/',{headers:{cookie}});const html=await response.text();
+if(!response.ok)throw new Error(`Directory HTTP ${response.status}`);
+const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
+if(!items.every(s=>html.includes(escape(s.name))))throw new Error('Some spreadsheet startup names are missing from the page');
+const csv=await fetch('http://localhost:3001/api/startups/export',{headers:{cookie}});if(!csv.ok||!csv.headers.get('content-type')?.includes('text/csv'))throw new Error('CSV export failed');
+const filtered=await fetch(`http://localhost:3001/?q=${encodeURIComponent(items[0].name)}`,{headers:{cookie}});if(!filtered.ok)throw new Error('Filtered directory failed');
+console.log(JSON.stringify({directoryStatus:response.status,startupNamesRendered:items.length,liveSheetLabel:html.includes('Connected to Google Sheets'),exportStatus:csv.status,filteredPageStatus:filtered.status}));

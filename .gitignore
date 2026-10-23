@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+coverage/
+*.tsbuildinfo
+.vercel/
+
+supabase/.temp/
+supabase/.branches/
+.colima/
+
+.DS_Store
+*.log

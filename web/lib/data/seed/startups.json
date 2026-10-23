@@ -1,0 +1,377 @@
+[
+  {
+    "id": "00000003-0000-4000-8000-000000000001",
+    "name": "Fictional Aster Assay",
+    "website": "https://fictional-1.example.com",
+    "domain": "fictional-1.example.com",
+    "logoUrl": null,
+    "descriptionShort": "Clearly fictional startup for GALSI development and contract testing.",
+    "descriptionLong": "Fictional Aster Assay is invented. Developing point-of-care assays and research platforms; seeking lab partners and seed fundraising. No real company or person is represented.",
+    "hqCity": "Berkeley",
+    "hqState": "CA",
+    "hqCountry": "US",
+    "lat": null,
+    "lng": null,
+    "vertical": "Diagnostics",
+    "subHorizontal": "point-of-care",
+    "stage": "seed",
+    "lastFundingDate": "2026-04-01",
+    "employeeCountMin": 12,
+    "employeeCountMax": 12,
+    "isLifeSciences": true,
+    "lifeSciencesConfidence": 0.95,
+    "priorityScore": 0,
+    "priorityTier": "low",
+    "outreachStatus": "not_contacted",
+    "notes": "Fictional development sample.",
+    "lockedFields": [],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z",
+    "lastScrapedAt": null,
+    "sources": [
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000001",
+        "sourceName": "Bakar Labs",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/1",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      },
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000002",
+        "sourceName": "Berkeley SkyDeck",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/1",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "00000004-0000-4000-8000-000000000001",
+        "name": "Fictional Founder 1",
+        "title": "Founder",
+        "email": "fictional-founder-1@example.com",
+        "phone": "+1-202-555-0100",
+        "linkedinUrl": null,
+        "sourceUrl": "https://fictional-1.example.com/team",
+        "isFounder": true
+      }
+    ],
+    "matches": [
+      {
+        "toolId": "00000002-0000-4000-8000-000000000001",
+        "toolName": "AI Pitch Deck Suite",
+        "score": 85,
+        "reason": "Fictional match: Fictional Aster Assay is preparing its research fundraising story.",
+        "matchedAt": "2026-10-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "00000003-0000-4000-8000-000000000002",
+    "name": "Fictional Birch Biologics",
+    "website": "https://fictional-2.example.com",
+    "domain": "fictional-2.example.com",
+    "logoUrl": null,
+    "descriptionShort": "Clearly fictional startup for GALSI development and contract testing.",
+    "descriptionLong": "Fictional Birch Biologics is invented. Developing point-of-care assays and research platforms; seeking lab partners and seed fundraising. No real company or person is represented.",
+    "hqCity": "Boston",
+    "hqState": "MA",
+    "hqCountry": "US",
+    "lat": null,
+    "lng": null,
+    "vertical": "Therapeutics",
+    "subHorizontal": "biologics/antibodies",
+    "stage": "pre_seed",
+    "lastFundingDate": "2026-04-01",
+    "employeeCountMin": 6,
+    "employeeCountMax": 6,
+    "isLifeSciences": true,
+    "lifeSciencesConfidence": 0.95,
+    "priorityScore": 0,
+    "priorityTier": "low",
+    "outreachStatus": "not_contacted",
+    "notes": "Fictional development sample.",
+    "lockedFields": [],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z",
+    "lastScrapedAt": null,
+    "sources": [
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000002",
+        "sourceName": "Berkeley SkyDeck",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/2",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "00000004-0000-4000-8000-000000000002",
+        "name": "Fictional Founder 2",
+        "title": "Founder",
+        "email": "fictional-founder-2@example.com",
+        "phone": "+1-202-555-0101",
+        "linkedinUrl": null,
+        "sourceUrl": "https://fictional-2.example.com/team",
+        "isFounder": true
+      }
+    ],
+    "matches": [
+      {
+        "toolId": "00000002-0000-4000-8000-000000000001",
+        "toolName": "AI Pitch Deck Suite",
+        "score": 85,
+        "reason": "Fictional match: Fictional Birch Biologics is preparing its research fundraising story.",
+        "matchedAt": "2026-10-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "00000003-0000-4000-8000-000000000003",
+    "name": "Fictional Cedar Devices",
+    "website": "https://fictional-3.example.com",
+    "domain": "fictional-3.example.com",
+    "logoUrl": null,
+    "descriptionShort": "Clearly fictional startup for GALSI development and contract testing.",
+    "descriptionLong": "Fictional Cedar Devices is invented. Developing point-of-care assays and research platforms; seeking lab partners and seed fundraising. No real company or person is represented.",
+    "hqCity": "Baltimore",
+    "hqState": "MD",
+    "hqCountry": "US",
+    "lat": null,
+    "lng": null,
+    "vertical": "Med-Tech / Devices",
+    "subHorizontal": "cardiovascular",
+    "stage": "series_b_plus",
+    "lastFundingDate": "2020-01-01",
+    "employeeCountMin": 100,
+    "employeeCountMax": 100,
+    "isLifeSciences": true,
+    "lifeSciencesConfidence": 0.95,
+    "priorityScore": 0,
+    "priorityTier": "low",
+    "outreachStatus": "not_contacted",
+    "notes": "Fictional development sample.",
+    "lockedFields": [],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z",
+    "lastScrapedAt": null,
+    "sources": [
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000003",
+        "sourceName": "StartX Med",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/3",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "00000004-0000-4000-8000-000000000003",
+        "name": "Fictional Founder 3",
+        "title": "Founder",
+        "email": "fictional-founder-3@example.com",
+        "phone": "+1-202-555-0102",
+        "linkedinUrl": null,
+        "sourceUrl": "https://fictional-3.example.com/team",
+        "isFounder": true
+      }
+    ],
+    "matches": [
+      {
+        "toolId": "00000002-0000-4000-8000-000000000001",
+        "toolName": "AI Pitch Deck Suite",
+        "score": 35,
+        "reason": "Fictional match: Fictional Cedar Devices is preparing its research fundraising story.",
+        "matchedAt": "2026-10-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "00000003-0000-4000-8000-000000000004",
+    "name": "Fictional Delta Research",
+    "website": "https://fictional-4.example.com",
+    "domain": "fictional-4.example.com",
+    "logoUrl": null,
+    "descriptionShort": "Clearly fictional startup for GALSI development and contract testing.",
+    "descriptionLong": "Fictional Delta Research is invented. Developing point-of-care assays and research platforms; seeking lab partners and seed fundraising. No real company or person is represented.",
+    "hqCity": null,
+    "hqState": null,
+    "hqCountry": null,
+    "lat": null,
+    "lng": null,
+    "vertical": null,
+    "subHorizontal": null,
+    "stage": "unknown",
+    "lastFundingDate": null,
+    "employeeCountMin": null,
+    "employeeCountMax": null,
+    "isLifeSciences": true,
+    "lifeSciencesConfidence": 0.95,
+    "priorityScore": 0,
+    "priorityTier": "low",
+    "outreachStatus": "not_contacted",
+    "notes": "Fictional development sample.",
+    "lockedFields": [],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z",
+    "lastScrapedAt": null,
+    "sources": [
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000004",
+        "sourceName": "The Engine",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/4",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      }
+    ],
+    "contacts": [],
+    "matches": []
+  },
+  {
+    "id": "00000003-0000-4000-8000-000000000005",
+    "name": "Fictional Example Logistics",
+    "website": "https://fictional-5.example.com",
+    "domain": "fictional-5.example.com",
+    "logoUrl": null,
+    "descriptionShort": "Clearly fictional startup for GALSI development and contract testing.",
+    "descriptionLong": "Fictional Example Logistics is invented. Developing point-of-care assays and research platforms; seeking lab partners and seed fundraising. No real company or person is represented.",
+    "hqCity": "Atlanta",
+    "hqState": "GA",
+    "hqCountry": "US",
+    "lat": null,
+    "lng": null,
+    "vertical": null,
+    "subHorizontal": null,
+    "stage": "seed",
+    "lastFundingDate": null,
+    "employeeCountMin": 20,
+    "employeeCountMax": 20,
+    "isLifeSciences": false,
+    "lifeSciencesConfidence": 0.1,
+    "priorityScore": 0,
+    "priorityTier": "low",
+    "outreachStatus": "not_contacted",
+    "notes": "Fictional development sample.",
+    "lockedFields": [],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z",
+    "lastScrapedAt": null,
+    "sources": [
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000005",
+        "sourceName": "Harvard Innovation Labs",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/5",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "00000004-0000-4000-8000-000000000005",
+        "name": "Fictional Founder 5",
+        "title": "Founder",
+        "email": "fictional-founder-5@example.com",
+        "phone": "+1-202-555-0104",
+        "linkedinUrl": null,
+        "sourceUrl": "https://fictional-5.example.com/team",
+        "isFounder": true
+      }
+    ],
+    "matches": []
+  },
+  {
+    "id": "00000003-0000-4000-8000-000000000006",
+    "name": "Fictional =Formula, Labs",
+    "website": "https://fictional-6.example.com",
+    "domain": "fictional-6.example.com",
+    "logoUrl": null,
+    "descriptionShort": "Clearly fictional startup for GALSI development and contract testing.",
+    "descriptionLong": "Fictional =Formula, Labs is invented. Developing point-of-care assays and research platforms; seeking lab partners and seed fundraising. No real company or person is represented.",
+    "hqCity": "Chicago",
+    "hqState": "IL",
+    "hqCountry": "US",
+    "lat": null,
+    "lng": null,
+    "vertical": "Research Tools & Platforms",
+    "subHorizontal": "lab automation",
+    "stage": "grant_funded",
+    "lastFundingDate": null,
+    "employeeCountMin": 30,
+    "employeeCountMax": 30,
+    "isLifeSciences": true,
+    "lifeSciencesConfidence": 0.95,
+    "priorityScore": 0,
+    "priorityTier": "low",
+    "outreachStatus": "not_contacted",
+    "notes": "Fictional development sample.",
+    "lockedFields": [],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z",
+    "lastScrapedAt": null,
+    "sources": [
+      {
+        "sourceId": "00000001-0000-4000-8000-000000000006",
+        "sourceName": "LifeX",
+        "sourceProfileUrl": "https://example.com/fictional-profiles/6",
+        "cohortOrYear": "2026 (fictional)",
+        "rawTags": [
+          "fictional",
+          "test record"
+        ],
+        "firstSeenAt": "2026-01-01T00:00:00Z",
+        "lastSeenAt": "2026-10-01T00:00:00Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "00000004-0000-4000-8000-000000000006",
+        "name": "Fictional Founder 6",
+        "title": "Founder",
+        "email": "fictional-founder-6@example.com",
+        "phone": "+1-202-555-0105",
+        "linkedinUrl": null,
+        "sourceUrl": "https://fictional-6.example.com/team",
+        "isFounder": true
+      }
+    ],
+    "matches": [
+      {
+        "toolId": "00000002-0000-4000-8000-000000000001",
+        "toolName": "AI Pitch Deck Suite",
+        "score": 35,
+        "reason": "Fictional match: Fictional =Formula, Labs is preparing its research fundraising story.",
+        "matchedAt": "2026-10-01T00:00:00Z"
+      }
+    ]
+  }
+]

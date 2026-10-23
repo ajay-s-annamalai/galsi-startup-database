@@ -1,0 +1,308 @@
+[
+  {
+    "id": "00000002-0000-4000-8000-000000000001",
+    "name": "AI Pitch Deck Suite",
+    "description": "Pitch deck assessment/creation, IP FTO analysis, and content generation engines",
+    "audience": "startup",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "pitch",
+      "fundraising",
+      "IP",
+      "preclinical"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000002",
+    "name": "Journey Mapping Tool",
+    "description": "Tracks financials, milestones, and capabilities; highlights red flags and valuation inflection points",
+    "audience": "startup",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension",
+      "series_a"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "milestones",
+      "runway",
+      "valuation"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000003",
+    "name": "Vendor Marketplace",
+    "description": "Discovery platform for CROs, legal, and labs, with ratings and a referral fee mechanism",
+    "audience": "startup",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension",
+      "series_a"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "CRO",
+      "lab",
+      "assay",
+      "preclinical"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000004",
+    "name": "Venture Builder Tools/Analytics",
+    "description": "Helps venture builders manage their startups and help them get funded and move programs forward",
+    "audience": "venture_builder",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension",
+      "series_a"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "portfolio",
+      "venture builder"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000005",
+    "name": "Communication Hub",
+    "description": "Integrated Slack channels for real-time collaboration across the ecosystem",
+    "audience": "startup",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension",
+      "series_a"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "collaboration",
+      "network"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000006",
+    "name": "Consulting Division",
+    "description": "Fee-for-service consulting: KOL advisory boards, go-to-market strategy, custom research",
+    "audience": "startup",
+    "idealStages": [
+      "seed",
+      "seed_extension",
+      "series_a",
+      "series_b_plus"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "KOL",
+      "go-to-market",
+      "clinical"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000007",
+    "name": "Business Intelligence",
+    "description": "Monetized reports, whitepapers, newsletters, and survey insights from the GALSI network",
+    "audience": "startup",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension",
+      "series_a",
+      "series_b_plus"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "market",
+      "research",
+      "insights"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000008",
+    "name": "BusDev Marketplace for Big Pharma",
+    "description": "Gives pharma and MedTech companies selective access to the GALSI startup ecosystem for scouting",
+    "audience": "pharma_medtech",
+    "idealStages": [
+      "seed_extension",
+      "series_a",
+      "series_b_plus"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics"
+    ],
+    "keywords": [
+      "scouting",
+      "licensing"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000009",
+    "name": "Talent Hub",
+    "description": "Executive search and placement for specialized life science talent",
+    "audience": "startup",
+    "idealStages": [
+      "seed",
+      "seed_extension",
+      "series_a",
+      "series_b_plus"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "hiring",
+      "team",
+      "executive"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000010",
+    "name": "Broker/Dealer Services",
+    "description": "Connects startups with investment banks and facilitates M&A/deal-making",
+    "audience": "startup",
+    "idealStages": [
+      "series_a",
+      "series_b_plus"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "M&A",
+      "deal",
+      "bank"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000011",
+    "name": "Secondary Equity Marketplace",
+    "description": "Liquidity platform for startup employees and early investors to trade private shares",
+    "audience": "startup",
+    "idealStages": [
+      "series_a",
+      "series_b_plus"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "liquidity",
+      "secondary",
+      "equity"
+    ],
+    "active": true
+  },
+  {
+    "id": "00000002-0000-4000-8000-000000000012",
+    "name": "University Tech Transfer Tools",
+    "description": "Helps university tech transfer managers assess internal research, decide on IP filings, and seek licensing deals",
+    "audience": "tech_transfer",
+    "idealStages": [
+      "pre_seed",
+      "seed",
+      "seed_extension",
+      "series_a",
+      "series_b_plus",
+      "grant_funded",
+      "unknown"
+    ],
+    "idealVerticals": [
+      "Therapeutics",
+      "Med-Tech / Devices",
+      "Diagnostics",
+      "Digital Health",
+      "Research Tools & Platforms",
+      "Other Life Sciences"
+    ],
+    "keywords": [
+      "patent",
+      "licensing",
+      "university"
+    ],
+    "active": true
+  }
+]

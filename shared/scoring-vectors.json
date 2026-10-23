@@ -1,0 +1,104 @@
+[
+  {
+    "name": "seed with founder email and recent funding",
+    "fixture": 0,
+    "asOf": "2026-10-21T00:00:00Z",
+    "patch": {},
+    "expectedTotal": 96.25,
+    "expectedTier": "high",
+    "normalized": {
+      "stageFit": 1,
+      "bestToolMatch": 0.85,
+      "verticalFit": 1,
+      "teamSizeFit": 1,
+      "fundingRecency": 1,
+      "reachability": 1
+    }
+  },
+  {
+    "name": "late-stage older funding large team",
+    "fixture": 2,
+    "asOf": "2026-10-21T00:00:00Z",
+    "patch": {},
+    "expectedTotal": 43.75,
+    "expectedTier": "low",
+    "normalized": {
+      "stageFit": 0.2,
+      "bestToolMatch": 0.35,
+      "verticalFit": 1,
+      "teamSizeFit": 0.2,
+      "fundingRecency": 0.2,
+      "reachability": 1
+    }
+  },
+  {
+    "name": "unknown fields and no contacts",
+    "fixture": 3,
+    "asOf": "2026-10-21T00:00:00Z",
+    "patch": {},
+    "expectedTotal": 31.5,
+    "expectedTier": "low",
+    "normalized": {
+      "stageFit": 0.5,
+      "bestToolMatch": 0,
+      "verticalFit": 0.5,
+      "teamSizeFit": 0.5,
+      "fundingRecency": 0.4,
+      "reachability": 0
+    }
+  },
+  {
+    "name": "series A stage fit",
+    "fixture": 0,
+    "asOf": "2026-10-21T00:00:00Z",
+    "patch": {
+      "stage": "series_a"
+    },
+    "expectedTotal": 84.25,
+    "expectedTier": "high",
+    "normalized": {
+      "stageFit": 0.6,
+      "bestToolMatch": 0.85,
+      "verticalFit": 1,
+      "teamSizeFit": 1,
+      "fundingRecency": 1,
+      "reachability": 1
+    }
+  },
+  {
+    "name": "seed extension stage fit",
+    "fixture": 0,
+    "asOf": "2026-10-21T00:00:00Z",
+    "patch": {
+      "stage": "seed_extension"
+    },
+    "expectedTotal": 93.25,
+    "expectedTier": "high",
+    "normalized": {
+      "stageFit": 0.9,
+      "bestToolMatch": 0.85,
+      "verticalFit": 1,
+      "teamSizeFit": 1,
+      "fundingRecency": 1,
+      "reachability": 1
+    }
+  },
+  {
+    "name": "grant funded stage fit",
+    "fixture": 0,
+    "asOf": "2026-10-21T00:00:00Z",
+    "patch": {
+      "stage": "grant_funded"
+    },
+    "expectedTotal": 87.25,
+    "expectedTier": "high",
+    "normalized": {
+      "stageFit": 0.7,
+      "bestToolMatch": 0.85,
+      "verticalFit": 1,
+      "teamSizeFit": 1,
+      "fundingRecency": 1,
+      "reachability": 1
+    }
+  }
+]
