@@ -1,6 +1,6 @@
 # GALSI startup database
 
-Private life sciences startup workspace. Frontend milestone 1 and **backend milestone 1** are implemented. The UI now includes a password-protected startup directory with table/card views, live spreadsheet records, search, sector/priority/outreach filters, sorting, pagination, CSV export, and a profile drawer. Refresh/Tools/Sources/Settings pages are not yet built. The DataProvider/domain interfaces remain unchanged.
+Private life sciences startup workspace. Frontend milestone 1 and **backend milestone 1** are implemented. The UI now includes a startup directory with table/card views, live spreadsheet records, search, sector/priority/outreach filters, sorting, pagination, CSV export, and a profile drawer. Refresh/Tools/Sources/Settings pages are not yet built. The DataProvider/domain interfaces remain unchanged.
 
 
 ## Current backend: Google Sheets
@@ -18,7 +18,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open the localhost URL printed by Next.js; enter `dev`. The example config defaults to `DATA_PROVIDER=mock`, which needs no database or API keys. The current local config uses `sheets`. Mock edits are process-local and reset on restart. Never publish the default password. In production, set `APP_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters. Existing `AUTH_SECRET` remains a backward-compatible fallback. The signed HTTP-only cookie expires after seven days and is Secure in production.
+Open the localhost URL printed by Next.js. Login is disabled; the directory, details, and CSV export are accessible directly. The example config defaults to `DATA_PROVIDER=mock`, which needs no database or API keys. The current local config uses `sheets`. Mock edits are process-local and reset on restart.
 
 ## Backend milestone 1
 
@@ -71,9 +71,9 @@ python3 scripts/local-supabase.py lint
 npm run build --prefix web -- --webpack
 ```
 
-Validated: 26 unit/mock tests, 23 Supabase contract/integration tests, 12 SQL schema/security checks, strict TypeScript, clean SQL lint, and production Webpack build. Normal unit tests intentionally skip local database integration; `test:supabase` runs it separately against the real local Supabase stack. The runner obtains credentials from CLI status in memory and refuses non-local URLs. Tests mutate the local fictional dataset, restore modified sample fields/settings, and must not target production.
+Validated: 24 unit/mock tests, 23 Supabase contract/integration tests, 12 SQL schema/security checks, strict TypeScript, clean SQL lint, and production Webpack build. Normal unit tests intentionally skip local database integration; `test:supabase` runs it separately against the real local Supabase stack. The runner obtains credentials from CLI status in memory and refuses non-local URLs. Tests mutate the local fictional dataset, restore modified sample fields/settings, and must not target production.
 
-The build retains the pre-existing Next.js middleware deprecation notice. Webpack is used because the execution sandbox blocks Turbopack's helper port. No cloud deployment was performed. The visual directory was checked over authenticated HTTP against the live sheet: all four startup names rendered, filtering returned HTTP 200, and CSV export returned HTTP 200. Browser interaction has not been automated.
+Webpack is used because the execution sandbox blocks Turbopack's helper port. No cloud deployment was performed. The visual directory was checked over HTTP against the live sheet: all four startup names rendered, filtering returned HTTP 200, and CSV export returned HTTP 200. Browser interaction has not been automated.
 
 ## Seeds and contracts
 
@@ -93,6 +93,8 @@ Workflow dispatch is injected behind the provider's run interface. Contract test
 
 For scoring parity, the planned approach is **(b), a Python port tested against shared JSON vectors**. `shared/scoring-vectors.json` is already consumed by the TypeScript tests. Python parity will be added with pipeline scoring in milestone 5. This keeps the long-running workflow self-contained without adding a privileged HTTP rescoring endpoint. Settings edits already rescore synchronously using the TypeScript module.
 
+Login has been removed for now. `APP_PASSWORD`, `SESSION_SECRET`, and `AUTH_SECRET` are no longer required. The legacy `/login` URL redirects to the directory.
+
 Remaining backend milestones:
 
 1. **Next:** inspect all 16 source sites, robots.txt and terms; present `pipeline/SOURCES_REPORT.md` before implementing adapters, then JHU/Harvard/ATDC discovery, dedupe and upsert.
@@ -102,9 +104,9 @@ Remaining backend milestones:
 5. GitHub Actions dispatch and run progression.
 6. Vercel/Supabase deployment and first-run checklist.
 
-Environment templates at root and `web/.env.example` include `DATA_PROVIDER`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `APP_PASSWORD`, `SESSION_SECRET`/`AUTH_SECRET`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_WORKFLOW_REF`, and `SCRAPER_CONTACT_EMAIL`. Select an Anthropic model when implementing enrichment. The GitHub token must be restricted to Actions write permission on this private repository. Pipeline secrets will live in GitHub Actions; the service-role key is never public or browser-side. Do not put actual secrets in tracked files.
+Environment templates at root and `web/.env.example` include `DATA_PROVIDER`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_WORKFLOW_REF`, and `SCRAPER_CONTACT_EMAIL`. Select an Anthropic model when implementing enrichment. The GitHub token must be restricted to Actions write permission on this private repository. Pipeline secrets will live in GitHub Actions; the service-role key is never public or browser-side. Do not put actual secrets in tracked files.
 
-No deployment has been made. When that milestone arrives, Vercel's project root is `web`; preserve the password gate and configure server-side secrets there. Scraping/Playwright always runs in GitHub Actions, never Vercel.
+No deployment has been made. When that milestone arrives, Vercel's project root is `web`; configure server-side data-provider secrets there. Scraping/Playwright always runs in GitHub Actions, never Vercel.
 
 To stop the local backend on this setup:
 
