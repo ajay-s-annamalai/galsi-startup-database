@@ -4,9 +4,9 @@ The linked GALSI spreadsheet is the live startup store. Set `DATA_PROVIDER=sheet
 
 ## Current connection
 
-Read access was verified against the supplied spreadsheet: four startups, all marked life sciences, with one distinct accelerator. No existing spreadsheet cells, tabs, formulas, or sharing permissions were modified during setup. With no service-account credentials, the provider uses the sheet's CSV export for live reads and clearly rejects writes. No local edits are presented as saved.
+Read access was verified against the updated spreadsheet on November 6, 2026: 765 startups. The default life-sciences view includes 627 records; turn off “Life sciences only” to see all 765. No existing spreadsheet cells, tabs, formulas, or sharing permissions were modified during setup. With no service-account credentials, the provider uses the sheet's CSV export for live reads and clearly rejects writes. No local edits are presented as saved.
 
-The sheet's first row groups fields. The provider locates the second row by `Startup Name` and `Website` and maps the existing 38-column layout. Blank stage/headcount/HQ values remain unknown/null. Contacts preserve the literal Contact Source value, including correspondence references. Missing priority scores are calculated with the shared scorer; existing numeric priority scores are retained until rescoring. The app derives priority tiers from thresholds. Existing sheet records are real/user-provided, unlike the development fixtures.
+The sheet's first row groups fields. The provider locates the second row by `Startup Name` and `Website` and maps columns by name in the updated 36-column layout. Blank stage/headcount/HQ values remain unknown/null. Contacts preserve the literal Contact Source value, including correspondence references. Missing priority scores are calculated with the shared scorer; existing numeric priority scores are retained until rescoring. The app derives priority tiers from thresholds. Existing sheet records are real/user-provided, unlike the development fixtures.
 
 `GOOGLE_SHEET_GID` optionally selects a specific worksheet. If omitted, public reads use the export's default first worksheet and authenticated reads use the first non-metadata worksheet. Set the gid if you rearrange workbook tabs.
 
@@ -48,3 +48,9 @@ The frontend now displays the live spreadsheet in a searchable, sortable startup
 Unit tests exercise grouped headings, CSV escaping/multiline cells, nullable fields, filtering/pagination, startup edits, locks, metadata persistence, tool removal, rescoring, preservation of unmapped columns, missing credentials, OAuth/batch request construction, and malformed data. Live authenticated writes cannot be verified until Editor credentials are configured; no cloud mutations have been attempted.
 
 Google references: [service-account authorization](https://developers.google.com/identity/protocols/oauth2/service-account) and [Sheets batch updates](https://developers.google.com/workspace/sheets/api/guides/batch).
+
+## Updated campaign sheet
+
+The importer preserves `sent`, `opened`, `clicked`, and `bounced` as distinct outreach statuses. Hybrid `MedTech / Digital Health` and `Therapeutics / MedTech` labels map to Med-Tech / Devices and Therapeutics respectively. Digital Tech and Other (Environmental) remain distinct sectors and default to a zero life-sciences fit multiplier. Where the explicit Is Life Sciences? flag is blank, those two sectors are excluded from the life-sciences view; other blank flags retain the existing inclusion behavior, including unclassified rows. Explicit TRUE/FALSE flags take precedence. Sparse rows with only a startup name and contact email are retained. Existing scoring metadata receives defaults for the new sectors.
+
+The Supabase migration `20261106000100_sheet_categories.sql` keeps its status enum, sector checks, and stored scoring settings compatible; apply it before selecting that provider. It is not needed for the live Sheets provider.

@@ -46,3 +46,40 @@ it('imports spreadsheet aliases and local reviewed matches without inventing par
  const book=readWorkbook(data,new Date('2026-10-23'),[{startup_name:'Fictional Alpha',top_tool_match:'Vendor Marketplace',top_tool_match_score:82,top_tool_match_reason:'Reviewed reason'}]);
  expect(book.rows[0].detail.vertical).toBe('Med-Tech / Devices');expect(book.rows[0].detail.stage).toBe('seed_extension');expect(book.rows[0].detail.lastFundingDate).toBeNull();expect(book.rows[0].detail.matches[0].score).toBe(82);
 });
+
+it('imports updated campaign statuses and mixed sectors without dropping sparse contacts',()=>{
+ const data=snapshot();
+ const cases=[
+  ['Digital Tech','sent','Digital Tech',false],
+  ['Other (Environmental)','bounced','Other (Environmental)',false],
+  ['MedTech / Digital Health','opened','Med-Tech / Devices',true],
+  ['Therapeutics / MedTech','clicked','Therapeutics',true],
+  ['Healthcare Services','replied','Digital Health',true],
+ ] as const;
+ data.values=data.values.slice(0,2);
+ for(const [i,[vertical,status]]of cases.entries()){
+  const row=headers.map(h=>({'Startup Name':`Sparse company ${i}`,'Vertical':vertical,'Outreach Status':status,'Founder Email':`founder${i}@example.com`})[h]??'');
+  data.values.push(row);
+ }
+ const book=readWorkbook(data);
+ expect(book.rows).toHaveLength(cases.length);
+ book.rows.forEach(({detail},i)=>{
+  expect(detail.vertical).toBe(cases[i][2]);
+  expect(detail.isLifeSciences).toBe(cases[i][3]);
+  expect(detail.outreachStatus).toBe(cases[i][1]);
+  expect(detail.website).toBeNull();
+  expect(detail.contacts[0].email).toBe(`founder${i}@example.com`);
+  expect(Number.isFinite(detail.priorityScore)).toBe(true);
+ });
+ // Explicit worksheet flags take precedence over sector inference.
+ data.values[2][headers.indexOf('Is Life Sciences?')]='TRUE';
+ expect(readWorkbook(data).rows[0].detail.isLifeSciences).toBe(true);
+});
+
+it('supports existing workbook scoring metadata after adding sectors',()=>{
+ const data=snapshot();
+ const settings=readWorkbook(data).settings;
+ const {['Digital Tech']:digital,['Other (Environmental)']:environmental,...oldMultipliers}=settings.verticalMultipliers;
+ data.state.settings={...settings,verticalMultipliers:oldMultipliers};
+ expect(readWorkbook(data).settings.verticalMultipliers['Digital Tech']).toBe(0);
+});

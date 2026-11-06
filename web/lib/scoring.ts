@@ -3,7 +3,7 @@ import { VERTICALS } from "./taxonomy";
 export const DEFAULT_SCORING_SETTINGS: ScoringSettings = {
   weights: { stageFit: 30, bestToolMatch: 25, verticalFit: 15, teamSizeFit: 10, fundingRecency: 10, reachability: 10 },
   tierThresholds: { high: 70, medium: 45 },
-  verticalMultipliers: Object.fromEntries(Object.keys(VERTICALS).map(v => [v, 1])) as ScoringSettings["verticalMultipliers"],
+  verticalMultipliers: Object.fromEntries(Object.keys(VERTICALS).map(v => [v, ["Digital Tech", "Other (Environmental)"].includes(v) ? 0 : 1])) as ScoringSettings["verticalMultipliers"],
   matchBlendWeights: { rule: 0.4, llm: 0.6 },
 };
 const STAGE_FIT = { pre_seed: 1, seed: 1, seed_extension: 0.9, series_a: 0.6, series_b_plus: 0.2, grant_funded: 0.7, unknown: 0.5 };

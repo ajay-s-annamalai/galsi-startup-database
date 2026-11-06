@@ -5,7 +5,7 @@ Private life sciences startup workspace. Frontend milestone 1 and **backend mile
 
 ## Current backend: Google Sheets
 
-Local development now uses the supplied Google spreadsheet through `DATA_PROVIDER=sheets`; live reads were verified with four startup records. Configure `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY` server-side and share the sheet with that account as Editor to enable saves. No spreadsheet mutations have been made during setup. See [Sheets setup and limits](web/lib/data/sheets/README.md). `npm run sheets:check --prefix web` performs a read-only connection check. The mock and Supabase providers remain available.
+Local development now uses the supplied Google spreadsheet through `DATA_PROVIDER=sheets`; live reads were verified with 765 startup records (November 6, 2026). Configure `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY` server-side and share the sheet with that account as Editor to enable saves. No spreadsheet mutations have been made during setup. See [Sheets setup and limits](web/lib/data/sheets/README.md). `npm run sheets:check --prefix web` performs a read-only connection check. The mock and Supabase providers remain available.
 
 ## Run the existing frontend
 
