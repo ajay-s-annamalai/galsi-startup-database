@@ -2,12 +2,14 @@
 import "@fontsource-variable/open-sans/index.css";
 import "./outreach.css";
 
-import { useState, useRef } from "react";
-import { ChevronLeft, ChevronRight, Download, Search, ArrowUpDown, Building2, Layers, Network, UsersRound, PanelLeft, FileSpreadsheet, LayoutGrid, Send, MailOpen, Reply, MousePointerClick, MailWarning, CircleDashed, CircleHelp, X, ChevronDown, ArrowUp, ArrowDown } from "lucide-react";
+import { nextStep, stepReasons } from "@/lib/outreach";
+import { useState, useRef, useMemo } from "react";
+import { ChevronLeft, ChevronRight, Download, Search, ArrowUpDown, Building2, Layers, Network, UsersRound, PanelLeft, FileSpreadsheet, LayoutGrid, Reply, MailWarning, MailSearch, UserSearch, CheckCircle2, X, ChevronDown, ArrowUp, ArrowDown } from "lucide-react";
 
 type Row = Record<string, string>;
 const pageSize = 25;
-const filters = ["Vertical", "Accelerator / Source", "Email Status"];
+const step = "Next step";
+const filters = ["Vertical", "Accelerator / Source", step];
 
 function download(rows: Row[]) {
   const fields = Object.keys(rows[0]);
@@ -26,25 +28,25 @@ export function Outreach({rows}: {rows: Row[]}) {
   const [selected, setSelected] = useState<Row>({});
   const [page, setPage] = useState(0);
   const [sort, setSort] = useState({key:"", direction:1});
-  const valueOf = (row: Row, field: string) => row[field].trim() || (field === "Email Status" ? "No status" : "");
+  const steps = useMemo(() => new Map(rows.map(row => [row, nextStep(row)])), [rows]);
+  const valueOf = (row: Row, field: string) => field === step ? steps.get(row)! : row[field].trim();
+  const columns = [...Object.keys(rows[0] ?? {}).filter(k => k !== "Email Status" && k !== step), step];
   const query = search.trim().toLowerCase();
   const matches = rows.filter(row => filters.every(k => !selected[k] || valueOf(row,k) === selected[k])
-    && Object.values(row).some(v => v.toLowerCase().includes(query)));
+    && columns.some(k => valueOf(row,k).toLowerCase().includes(query)));
   const {key, direction} = sort;
-  if (key) matches.sort((a,b) => direction * a[key].localeCompare(b[key], undefined, {numeric:true}));
+  if (key) matches.sort((a,b) => direction * valueOf(a,key).localeCompare(valueOf(b,key), undefined, {numeric:true}));
   const start = page * pageSize;
-  const columns = Object.keys(rows[0] ?? {});
   const choices = (k:string) => Array.from(new Set(rows.map(r => valueOf(r,k)).filter(Boolean))).sort();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [detail, setDetail] = useState<Row>({});
   const dialog = useRef<HTMLDialogElement>(null);
-  const status = "Email Status";
   const source = "Accelerator / Source";
   const contact = "Contact Name(s)";
   const email = "Email(s)";
-  const statuses = ["Sent","Opened","Clicked","Replied","Bounced","Not tracked","No status"];
-  const icons = [Send,MailOpen,MousePointerClick,Reply,MailWarning,CircleDashed,CircleHelp];
+  const actions = Object.keys(stepReasons);
+  const icons = [Reply,MailWarning,MailSearch,UserSearch,CheckCircle2];
   const metrics = [
     {label:"Company records", count:rows.length, Icon:Building2},
     {label:"Industry sectors", count:choices("Vertical").length, Icon:Layers},
@@ -74,15 +76,15 @@ export function Outreach({rows}: {rows: Row[]}) {
       </div>
       <div className="workspace-name"><Building2 size={18}/>Galsi Workspace</div>
       <h3>Outreach</h3>
-      <button className="nav-row" aria-pressed={!selected[status]} onClick={reset}><LayoutGrid/>All contacts<span>{rows.length}</span></button>
-      <h3>Email status</h3>
-      {statuses.map((v,i)=>{
+      <button className="nav-row" aria-pressed={!selected[step]} onClick={reset}><LayoutGrid/>All contacts<span>{rows.length}</span></button>
+      <h3>Next step</h3>
+      {actions.map((v,i)=>{
         const Icon=icons[i];
-        return <button key={v} className="nav-row" aria-pressed={selected[status]===v} onClick={()=>{reset();setSelected({[status]:v})}}>
-          <Icon/>{v}<span>{rows.filter(r=>valueOf(r,status)===v).length}</span>
+        return <button key={v} className="nav-row" aria-pressed={selected[step]===v} onClick={()=>{setPage(0);setMobile(false);setSelected({...selected,[step]:v})}}>
+          <Icon/>{v}<span>{rows.filter(r=>valueOf(r,step)===v).length}</span>
         </button>
       })}
-      <div className="local-file"><FileSpreadsheet/><div>Outreach CSV<small>Local data source</small></div></div>
+      <div className="local-file"><FileSpreadsheet/><div>Outreach CSV<small>Source snapshot</small></div></div>
     </aside>
     <div className="contacts-body">
       <header>
@@ -93,7 +95,7 @@ export function Outreach({rows}: {rows: Row[]}) {
       </header>
       <main>
         <div className="intro"><span><UsersRound size={30}/></span><h1>Founder Contacts</h1>
-          <p>Find companies, explore their sources and track email outreach.</p></div>
+          <p>Review replies, check email addresses and fill in missing contact details.</p></div>
         <div className="stats">{metrics.map(({label,count,Icon})=><div key={label}><span><Icon/></span><div><strong>{count}</strong>{label}</div></div>)}</div>
         <section>
           <div className="directory-title"><h2>Contact list</h2><span>{matches.length}</span>
@@ -103,15 +105,15 @@ export function Outreach({rows}: {rows: Row[]}) {
             <label><Search size={18}/><input type="search" aria-label="Search contacts" placeholder="Search companies, names or emails" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}}/></label>
             {filters.map((field,i)=><label key={field}>
               <select aria-label={field} value={selected[field]??""} onChange={e=>{setSelected({...selected,[field]:e.target.value});setPage(0)}}>
-                <option value="">{["All sectors","All sources","All statuses"][i]}</option>
+                <option value="">{["All sectors","All sources","All steps"][i]}</option>
                 {choices(field).map(v=><option key={v}>{v}</option>)}
               </select><ChevronDown size={15}/>
             </label>)}
           </div>
           <div className="list-head">
-            {["Company",contact,source,status].map((field,i)=>{
+            {["Company",contact,source,step].map((field,i)=>{
               const Icon=key!==field?ArrowUpDown:direction===1?ArrowUp:ArrowDown;
-              return <button key={field} onClick={()=>changeSort(field)}>{["Company","Contact","Accelerator / Source","Email status"][i]}<Icon size={13}/></button>
+              return <button key={field} onClick={()=>changeSort(field)}>{["Company","Contact","Accelerator / Source","Next step"][i]}<Icon size={13}/></button>
             })}
             <label title="Sort by any field"><ArrowUpDown size={16}/><select aria-label="Sort by column" value={key?key+direction:""} onChange={e=>{const [field,d]=JSON.parse(e.target.selectedOptions[0].dataset.sort!);setSort({key:field,direction:d});setPage(0)}}>
               <option value="" data-sort='["",1]'>Original order</option>
@@ -122,7 +124,7 @@ export function Outreach({rows}: {rows: Row[]}) {
             <span><strong>{r.Company}</strong><small>{r.Vertical || r.Type}</small></span>
             <span><b>{r[contact]||"—"}</b><small>{r[email]}</small></span>
             <span>{r[source]}</span>
-            <span><em data-status={r[status]}>{valueOf(r,status)}</em></span>
+            <span><em data-step={valueOf(r,step)}>{valueOf(r,step)}</em></span>
             <ChevronRight size={17}/>
           </button>)}
           {!matches.length && <p className="no-results">No contacts match these filters.</p>}
@@ -135,7 +137,7 @@ export function Outreach({rows}: {rows: Row[]}) {
     </div>
     <dialog aria-label="Contact details" ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <article><button aria-label="Close details" onClick={()=>dialog.current?.close()}><X/></button>
-        <h2>{detail.Company}</h2><dl>{columns.filter(k=>k!=="Company").map(k=><div key={k}><dt>{k}</dt><dd>{detail[k]||"—"}</dd></div>)}</dl>
+        <h2>{detail.Company}</h2><dl>{columns.filter(k=>k!=="Company").map(k=><div key={k}><dt>{k}</dt><dd>{k === step && detail.Company ? <><strong>{steps.get(detail)}</strong><p>{stepReasons[steps.get(detail)!]}</p></> : detail[k]||"—"}</dd></div>)}</dl>
       </article>
     </dialog>
   </div>;
