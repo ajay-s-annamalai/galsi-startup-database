@@ -1,3 +1,5 @@
+import { contactsCsv } from '@/lib/contact-columns';
+import { readOutreach } from '@/lib/outreach';
 import { outreachCsv } from '@/lib/outreach-source';
 import { NextRequest } from 'next/server';
 import { getDataProvider } from '@/lib/data';
@@ -5,7 +7,7 @@ import { parseStartupParams } from '@/lib/startup-query';
 export async function GET(request:NextRequest){
  try {
   const outreach = await outreachCsv();
-  if (outreach !== null) return new Response(outreach, {headers: {
+  if (outreach !== null) return new Response(contactsCsv(readOutreach(outreach)), {headers: {
     'Content-Type': 'text/csv; charset=utf-8',
     'Content-Disposition': 'attachment; filename="GALSI Contacts.csv"',
     'Cache-Control': 'no-store'
