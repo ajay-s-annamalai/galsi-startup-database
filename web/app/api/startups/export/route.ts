@@ -1,8 +1,15 @@
+import { outreachCsv } from '@/lib/outreach-source';
 import { NextRequest } from 'next/server';
 import { getDataProvider } from '@/lib/data';
 import { parseStartupParams } from '@/lib/startup-query';
 export async function GET(request:NextRequest){
  try {
+  const outreach = await outreachCsv();
+  if (outreach !== null) return new Response(outreach, {headers: {
+    'Content-Type': 'text/csv; charset=utf-8',
+    'Content-Disposition': 'attachment; filename="GALSI Contacts.csv"',
+    'Cache-Control': 'no-store'
+  }});
   const provider=getDataProvider();const query=parseStartupParams(request.nextUrl.searchParams);
   const rows=[];
   for(let page=1;;page++){

@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { outreachCsv } from '@/lib/outreach-source';
 import { readOutreach } from '@/lib/outreach';
 import { Outreach } from '@/components/outreach';
 import { getDataProvider } from '@/lib/data';
@@ -8,8 +8,8 @@ import { ArrowUpRight, Database, FlaskConical } from 'lucide-react';
 export const dynamic='force-dynamic';
 export default async function Home({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const raw=await searchParams;const params=new URLSearchParams();for(const [key,value]of Object.entries(raw))if(typeof value==='string')params.set(key,value);
- const path = process.env.OUTREACH_CSV;
- if (path) return <Outreach rows={readOutreach(await readFile(path, 'utf8'))}/>;
+ const csv = await outreachCsv();
+ if (csv !== null) return <Outreach rows={readOutreach(csv)}/>;
  const mode = process.env.DATA_PROVIDER ?? 'mock';
  const {page, filters, total} = await loadDirectory(params);
  const sheetUrl=mode==='sheets'&&process.env.GOOGLE_SHEET_ID?`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID)}/edit`:null;
