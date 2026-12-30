@@ -12,3 +12,5 @@ supabase/.branches/
 
 .DS_Store
 *.log
+
+/outputs/outreach-1230/

@@ -114,3 +114,9 @@ To stop the local backend on this setup:
 web/node_modules/.bin/supabase stop
 colima stop --profile galsi
 ```
+
+### Local outreach CSV
+
+From the repository root, run `cd web` and then
+`OUTREACH_CSV="../outputs/outreach-1230/GALSI Contacts.csv" npm run dev -- --hostname 127.0.0.1 --port 3012`.
+The dashboard reads the local file on page load. Search and filters apply to CSV exports. The Excel copy is a separate snapshot. Omit OUTREACH_CSV to return to the configured provider.
